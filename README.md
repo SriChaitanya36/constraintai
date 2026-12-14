@@ -83,6 +83,13 @@ S. Sri Chaitanya
 B.Tech – Artificial Intelligence and Machine Learning
 
 ## Project Purpose
+## Live Demo
+
+[Launch ConstraintAI](https://constraintai.onrender.com)
+
+The application is hosted on Render.
+The first request may take 50 seconds or more
+due to free-tier cold starts.
 
 This project demonstrates the practical implementation
 of classical AI algorithms for intelligent problem solving.
