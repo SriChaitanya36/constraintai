@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>ConstraintAI | Intelligent Problem Solver</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        Constraint<span>AI</span>
+    </div>
+    <div class="nav-label">
+        Intelligent Constraint Solver
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">CLASSICAL ARTIFICIAL INTELLIGENCE</div>
+        <h1>Intelligent Problem Solving</h1>
+        <p>
+            Explore constraint satisfaction problems using
+            intelligent search, heuristics and constraint propagation.
+        </p>
+        <div class="tags">
+            <span>Backtracking</span>
+            <span>MRV</span>
+            <span>LCV</span>
+            <span>AC-3</span>
+            <span>Forward Checking</span>
+        </div>
+    </section>
+
+    <h2>Choose a problem</h2>
+
+    <section class="modules">
+
+        <button class="module active" data-problem="map">
+            <span class="module-icon">🌍</span>
+            <strong>Map Coloring</strong>
+            <small>Color adjacent regions without conflicts.</small>
+        </button>
+
+        <button class="module" data-problem="sudoku">
+            <span class="module-icon">🧩</span>
+            <strong>Sudoku Solver</strong>
+            <small>Solve complex numerical puzzles.</small>
+        </button>
+
+        <button class="module" data-problem="scheduling">
+            <span class="module-icon">📅</span>
+            <strong>Task Scheduling</strong>
+            <small>Generate conflict-free schedules.</small>
+        </button>
+
+        <button class="module" data-problem="custom">
+            <span class="module-icon">⚙️</span>
+            <strong>Custom CSP</strong>
+            <small>Define your own variables and constraints.</small>
+        </button>
+
+    </section>
+
+    <section class="panel">
+        <h2 id="problem-title">Map Coloring</h2>
+        <p id="problem-description">
+            Assign colors to Australian regions so that
+            adjacent regions have different colors.
+        </p>
+
+        <div id="map-input" class="problem-input">
+            <label for="colors">Available colors</label>
+            <input id="colors" type="text"
+                   value="Red, Green, Blue">
+            <small>Enter colors separated by commas.</small>
+        </div>
+
+        <div id="sudoku-input" class="problem-input" hidden>
+            <label>Sudoku puzzle</label>
+            <div id="sudoku-grid" class="sudoku-grid"></div>
+            <small>Leave empty cells blank.</small>
+            <div class="actions">
+                <button id="load-sudoku" type="button"
+                        class="secondary">Load example</button>
+                <button id="clear-sudoku" type="button"
+                        class="secondary">Clear grid</button>
+            </div>
+        </div>
+
+        <div id="scheduling-input" class="problem-input" hidden>
+            <label for="tasks">Tasks</label>
+            <input id="tasks"
+                   value="Python, Java, Database, AI">
+
+            <label for="slots">Available time slots</label>
+            <input id="slots"
+                   value="9 AM, 11 AM, 2 PM">
+
+            <label for="conflicts">Task conflicts</label>
+            <textarea id="conflicts" rows="4">Python, Java
+Python, AI
+Java, Database
+Database, AI</textarea>
+            <small>Enter one conflicting task pair per line.</small>
+        </div>
+
+        <div id="custom-input" class="problem-input" hidden>
+            <label for="domains">Variables and domains (JSON)</label>
+            <textarea id="domains" rows="6">{
+    "A": [1, 2, 3],
+    "B": [1, 2, 3],
+    "C": [1, 2, 3]
+}</textarea>
+
+            <label for="rules">Constraints (JSON)</label>
+            <textarea id="rules" rows="7">[
+    {"a": "A", "b": "B", "operator": "!="},
+    {"a": "B", "b": "C", "operator": "<"},
+    {"a": "A", "b": "C", "operator": "!="}
+]</textarea>
+        </div>
+
+        <button id="solve-button" class="primary">
+            Solve with AI
+        </button>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section id="results" class="panel" hidden>
+        <div class="result-header">
+            <h2>Solution Results</h2>
+            <span id="result-status"></span>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <small>Variables</small>
+                <strong id="variable-count">0</strong>
+            </div>
+
+            <div class="metric">
+                <small>Search steps</small>
+                <strong id="step-count">0</strong>
+            </div>
+
+            <div class="metric">
+                <small>Backtracks</small>
+                <strong id="backtrack-count">0</strong>
+            </div>
+
+            <div class="metric">
+                <small>Execution time</small>
+                <strong id="execution-time">0 ms</strong>
+            </div>
+        </div>
+
+        <h3>Generated solution</h3>
+        <div id="solution-output"></div>
+    </section>
+
+    <section class="panel">
+        <h2>AI algorithms used</h2>
+
+        <div class="algorithm-grid">
+            <article>
+                <h3>Backtracking Search</h3>
+                <p>Explores possible assignments and reverses
+                   decisions when constraints fail.</p>
+            </article>
+
+            <article>
+                <h3>MRV & Degree Heuristic</h3>
+                <p>Selects the most constrained variable
+                   to improve search efficiency.</p>
+            </article>
+
+            <article>
+                <h3>Least Constraining Value</h3>
+                <p>Prioritizes values that preserve more
+                   options for neighboring variables.</p>
+            </article>
+
+            <article>
+                <h3>Forward Checking</h3>
+                <p>Eliminates incompatible values before
+                   exploring further assignments.</p>
+            </article>
+
+            <article>
+                <h3>AC-3 Algorithm</h3>
+                <p>Maintains arc consistency by removing
+                   unsupported domain values.</p>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    ConstraintAI &copy; 2026 |
+    Artificial Intelligence Educational Project
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
